@@ -1,0 +1,205 @@
+/* Voorbeeldpagina: blokken uit deck + CRO-adviesplan, gebouwd met de tokens en componenten van smoothlaserclinic.nl */
+html{scroll-behavior:smooth}
+body{padding-bottom:72px}
+.vb-sec{padding-block:3.5rem}
+.rich-text p{line-height:1.5}
+.rich-text.text-white p{color:#fff}
+
+/* header: klikvlakken 44 px */
+header .lg\:hidden a[aria-label],header .hamburger{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+header .lg\:hidden a[aria-label]{margin-right:0!important}
+
+/* eyebrow */
+.vb-eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-tertiary);font-weight:500}
+.vb-eyebrow-light{color:var(--color-secondary)}
+
+/* placeholders: in te vullen door de kliniek */
+.vb-ph{background:color-mix(in oklab,var(--color-secondary) 28%,transparent);border-radius:4px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.bg-gradient .vb-ph{background:rgba(12,255,195,.18)}
+.vb-ph-img{width:100%;border-radius:10px;background:linear-gradient(135deg,var(--color-quaternary),var(--color-primary));display:flex;align-items:flex-end;padding:12px}
+.vb-ph-img span{font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.25);border-radius:99px;padding:4px 10px}
+
+/* druppel: één vorm, 1 px overlap, geen naad */
+.vb-drop{position:absolute;left:0;right:0;top:-1px;height:45px;display:flex;justify-content:center;pointer-events:none;z-index:5;overflow:visible}
+.vb-drop svg{width:270px;height:44px;fill:currentColor;overflow:visible;display:block;flex:none}
+.vb-sec>.vb-drop~.container{position:relative;z-index:6}
+.vb-sec:has(>.vb-drop){padding-top:4.75rem}
+
+/* hero */
+.vb-hero{padding:86px 0 3rem}
+.vb-crumbs{display:flex;flex-wrap:wrap;gap:6px 0;list-style:none;margin:0 0 18px;padding:0;font-size:.8125rem;color:#fff}
+.vb-crumbs li{display:flex;align-items:center;margin:0}
+.vb-crumbs li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:#fff;margin:0 10px}
+.vb-crumbs a{color:#fff}
+.vb-hero h1{color:#fff;font-size:2.125rem}
+.vb-btn-full{width:100%;justify-content:center}
+.vb-wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin-top:8px;font-size:1rem;text-decoration:underline;text-underline-offset:3px;color:#fff}
+.vb-wa svg{width:22px;height:22px;color:var(--color-secondary);flex:none}
+
+/* voor/na sleepschuif */
+.vb-compare{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;user-select:none;touch-action:pan-y}
+.vb-compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vb-compare-after{clip-path:inset(0 0 0 var(--pos))}
+.vb-compare-l,.vb-compare-r{position:absolute;bottom:12px;font-size:1rem;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.vb-compare-l{left:14px}.vb-compare-r{right:14px}
+.vb-compare-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--color-secondary);pointer-events:none}
+.vb-compare-line span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--color-secondary);display:flex;align-items:center;justify-content:center}
+.vb-compare-line svg{color:#000;margin:0}
+.vb-compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+/* verwachtingen 2x2 */
+.vb-facts4{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
+.vb-facts4 b{display:block;font-size:1.75rem;line-height:1.1;font-weight:500;color:var(--color-primary)}
+.vb-facts4 .vb-ph{display:inline;font-size:inherit;margin:0;color:inherit;line-height:inherit}
+.vb-facts4 span:not(.vb-ph){display:block;margin-top:6px;font-size:1rem;line-height:1.35;color:var(--color-black-90)}
+
+/* swipe */
+.vb-snap{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}
+.vb-snap::-webkit-scrollbar{display:none}
+.vb-snap>*{scroll-snap-align:start;flex:none}
+
+/* voor en na */
+.vb-pairs>*{width:100%}
+.vb-pair-img{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:10px;overflow:hidden;background:var(--color-secondary)}
+.vb-pair-img figure{position:relative;margin:0}
+.vb-pair-img img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.vb-pair-img span{position:absolute;bottom:10px;left:12px;font-size:1rem;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.vb-pair-cap{color:#fff;font-size:1rem;margin-top:12px}
+.vb-nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.vb-arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vb-arrow svg{margin:0;color:var(--color-secondary)}
+.vb-arrow-prev svg{transform:scaleX(-1)}
+.vb-counter{color:#fff;font-size:1rem}
+
+/* ervaringen */
+.vb-reviews>*{width:82%}
+.vb-review{border:1px solid color-mix(in oklab,var(--color-primary) 20%,transparent);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px;font-size:1rem;line-height:1.45}
+.vb-review-f{font-size:1rem;color:#555;margin-top:auto}
+
+/* hoe het werkt */
+.vb-flow{list-style:none;margin-inline:0;margin-bottom:0;padding:0;display:flex;flex-direction:column;gap:22px}
+.vb-flow li{position:relative;background:#fff;border-radius:10px;padding:14px 16px;font-size:1rem;margin:0;box-shadow:0 2px 2px 0 rgba(0,0,0,.10)}
+.vb-flow li b{color:var(--color-tertiary);font-weight:500;margin-right:6px}
+.vb-flow li+li::before{content:"↓";position:absolute;top:-21px;left:50%;transform:translateX(-50%);color:var(--color-primary);font-size:14px;line-height:20px}
+.vb-textlink{display:inline-flex;align-items:center;min-height:44px;color:var(--color-primary);text-decoration:underline;text-underline-offset:3px;font-size:1rem}
+
+/* werkwijze */
+.vb-steps{list-style:none;margin-inline:0;margin-bottom:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.vb-steps li{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:start;margin:0}
+.vb-step-img img,.vb-step-img .vb-ph-img{width:92px;height:92px;object-fit:cover;border-radius:10px;display:flex}
+.vb-step-img .vb-ph-img{padding:6px}
+.vb-step-img .vb-ph-img span{font-size:1rem;padding:3px 6px;letter-spacing:0}
+.vb-steps h3{font-size:1.0625rem;font-weight:500;color:var(--color-primary);line-height:1.25}
+.vb-steps p{font-size:1rem;line-height:1.45;margin-top:4px}
+
+/* tarieven */
+.vb-size{background:#fff;border-radius:10px;padding:14px 16px;font-size:1rem;line-height:1.5;border-left:3px solid var(--color-secondary)}
+.vb-rates{padding:4px 18px 0}
+.vb-rate{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid color-mix(in oklab,var(--color-primary) 20%,transparent);font-size:1rem}
+.vb-rate b{font-weight:500;white-space:nowrap}
+.vb-rate small{display:block;font-size:1rem;margin-top:4px;color:#555}
+.vb-rate-h{font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--color-tertiary);font-weight:500}
+.vb-rates:not(.open) .vb-more{display:none}
+.vb-rates-more{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--color-primary);font-weight:500;font-size:1rem;cursor:pointer;background:none;border:0}
+.vb-rates.open .vb-rates-more span{transform:rotate(180deg)}
+
+/* behandelingen */
+.vb-beh-list{display:flex;flex-direction:column;gap:12px}
+.vb-beh{display:flex;align-items:center;gap:14px;background:#fff;border-radius:10px;box-shadow:0 2px 2px 0 rgba(0,0,0,.10);overflow:hidden;padding-right:16px;color:var(--color-primary);border:1px solid #eee;min-height:72px}
+.vb-beh img{width:88px;height:72px;object-fit:cover;flex:none}
+.vb-beh span{flex:1;font-size:1.0625rem;font-weight:500}
+
+/* waarom smooth */
+.vb-team>*{width:46%;margin:0}
+.vb-team img,.vb-team .vb-ph-img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:flex}
+.vb-team figcaption{font-size:1rem;margin-top:8px}
+.vb-team b{font-weight:500;color:var(--color-primary)}
+.vb-factline{font-size:1rem;color:var(--color-primary);font-weight:500}
+.vb-keur{list-style:none;margin-inline:0;margin-bottom:0;padding:0;font-size:1rem;line-height:1.5}
+.vb-keur li{margin:0 0 4px}
+.vb-keur b{font-weight:500}
+
+/* faq */
+.vb-faq{border-top:1px solid color-mix(in oklab,var(--color-quinary) 20%,transparent)}
+.vb-faq-i{border-bottom:1px solid color-mix(in oklab,var(--color-quinary) 20%,transparent)}
+.vb-faq-q{width:100%;display:grid;grid-template-columns:1fr 44px;align-items:center;gap:8px;min-height:56px;padding:10px 0;text-align:left;cursor:pointer;background:none;border:0;font-size:1.0625rem;line-height:1.3;color:var(--color-primary)}
+.vb-faq-q i{width:44px;height:44px;position:relative}
+.vb-faq-q i::before,.vb-faq-q i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:var(--color-tertiary);transition:transform .2s}
+.vb-faq-q i::after{transform:rotate(90deg)}
+.vb-faq-i.is-open .vb-faq-q i::after{transform:rotate(0)}
+.vb-faq-i.is-open .vb-faq-q{font-weight:500}
+.vb-faq-a{display:none;padding:0 0 16px;font-size:1rem}
+.vb-faq-i.is-open .vb-faq-a{display:block}
+
+/* afsluiting */
+.vb-quote{display:flex;gap:16px;align-items:center}
+.vb-quote img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--color-secondary)}
+.vb-quote p{color:#fff;font-weight:300;font-size:1rem;line-height:1.45}
+.vb-quote span{display:block;margin-top:6px;color:var(--color-secondary);font-size:1rem}
+.vb-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vb-two .btn{justify-content:center;padding-inline:12px}
+.vb-btn-wa{gap:10px}
+.vb-btn-wa svg{width:22px;height:22px;margin:0;color:var(--color-primary)}
+.vb-loc{list-style:none;margin-inline:0;margin-bottom:0;padding:0;border-top:1px solid rgba(255,255,255,.2)}
+.vb-loc li{margin:0;border-bottom:1px solid rgba(255,255,255,.2)}
+.vb-loc a{display:grid;grid-template-columns:96px 1fr 20px;align-items:center;min-height:52px;color:#fff;font-size:1rem}
+.vb-loc b{font-weight:500}
+.vb-loc span{font-weight:300}
+.vb-loc svg{color:var(--color-secondary)}
+.vb-hours{color:rgba(255,255,255,.8);font-size:1rem;padding-bottom:1rem}
+
+/* vaste balk */
+.vb-sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -2px 8px rgba(0,0,0,.12);transform:translateY(110%);transition:transform .3s ease-out}
+.vb-sticky.on{transform:none}
+.vb-sticky-btn{flex:1;justify-content:center;padding-inline:12px}
+.vb-sticky-wa{flex:none;width:52px;height:52px;border-radius:50%;background:var(--color-primary);color:var(--color-secondary);display:flex;align-items:center;justify-content:center}
+.vb-sticky-wa svg{width:26px;height:26px}
+
+/* echte heroblok van Smooth */
+.block_hero_content_image .min-h-110{min-height:27.5rem}
+.block_hero_content_image h1{line-height:1.05}
+.vb-wa-left{justify-content:flex-start}
+.vb-notch{position:absolute;left:0;right:0;bottom:-1px;height:45px;display:flex;justify-content:center;z-index:15;pointer-events:none;color:var(--color-black-10)}
+.vb-notch svg{width:270px;height:45px;flex:none;overflow:visible;fill:currentColor;display:block}
+.vb-after-hero{padding-top:.5rem}
+
+/* KliniekErvaringen-widget zonder de swiper-JS: zelfde kaarten, native swipen */
+.vb-ke .ke-widget .swiper{overflow:visible!important}
+.vb-ke .ke-widget .swiper-wrapper{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transform:none!important;margin-inline:-24px;padding-inline:24px;scroll-padding:0 24px}
+.vb-ke .ke-widget .swiper-wrapper::-webkit-scrollbar{display:none}
+.vb-ke .ke-widget .swiper-slide{flex:none;width:82%!important;max-width:none!important;scroll-snap-align:start;margin:0!important;height:auto!important}
+.vb-ke .WDTSC-ke_carousel_main_card_footer{display:none!important}
+.vb-ke .WDTSC-ke_carousel_container{padding:0!important}
+
+/* hero zoals live, met 8,8 en WhatsApp onder de knop */
+.block_hero_content_image .min-h-110{min-height:27.5rem}
+.vb-hero-extra{margin-top:14px}
+.vb-hero-extra .vb-wa{margin-top:10px}
+.vb-gap{margin-top:3rem}
+.block_content.vb-sec{padding-top:3.75rem}
+.vb-ke .ke-widget .swiper-slide{background-color:rgb(240,246,246)}
+
+/* keurmerken: alleen de logo's (wit op de site, hier in Smooth-groen) */
+.vb-logos-row{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.vb-logos-row img{height:34px;width:auto;filter:brightness(0) saturate(100%) invert(22%) sepia(60%) saturate(1800%) hue-rotate(147deg) brightness(90%) contrast(102%)}
+
+/* voor en na: één resultaat per keer, met sleepschuif; wisselen met de pijlen */
+.vb-pairs{display:flex;overflow:hidden;gap:0;scroll-behavior:smooth}
+.vb-pairs>.vb-pair{flex:none;width:100%}
+.vb-compare-tall{aspect-ratio:4/5}
+.vb-compare{cursor:ew-resize;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+.vb-compare img{pointer-events:none;-webkit-user-drag:none}
+.vb-compare input{pointer-events:none}
+.vb-compare.dragging .vb-compare-line span{transform:scale(1.08)}
+/* geen zichtbare scrollbalk in het telefoonkader */
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+.vb-handle{gap:0}
+.vb-handle i{display:flex;width:14px;overflow:hidden;justify-content:flex-end}
+.vb-handle i:first-child{transform:scaleX(-1)}
+.vb-handle svg{flex:none}
+
+/* slepen met de muis */
+.vb-ke .swiper-wrapper,.vb-snap{cursor:grab;-webkit-user-select:none;user-select:none}
+.vb-grabbing{cursor:grabbing!important}
+.vb-ke .swiper-wrapper img,.vb-snap img{-webkit-user-drag:none}
+.vb-ke [class*="swiper-button"]{opacity:1}
