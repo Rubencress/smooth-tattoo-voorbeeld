@@ -1,31 +1,50 @@
 // Interactie voor de voorbeeldpagina (zonder de JS van de live site).
 (function () {
-  // sleepschuif voor/na: slepen met muis of vinger, of de pijltjestoetsen
+  // voor en na: schuifje via de knop, slepen op de foto gaat naar de volgende of vorige
+  var track = document.getElementById('vb-pairs'), counter = document.getElementById('vb-counter');
+  var n = track ? track.children.length : 0;
+  function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+  function go(i) {
+    i = Math.max(0, Math.min(n - 1, i));
+    track.style.scrollBehavior = 'smooth'; track.scrollLeft = i * track.clientWidth;
+  }
+  if (track) {
+    track.addEventListener('scroll', function () { counter.textContent = (idx() + 1) + ' / ' + n; }, { passive: true });
+    document.querySelectorAll('.vb-nav [data-dir]').forEach(function (b) {
+      b.addEventListener('click', function () { go(idx() + Number(b.dataset.dir)); });
+    });
+  }
   document.querySelectorAll('.vb-compare').forEach(function (c) {
-    var r = c.querySelector('input'), down = false;
+    var r = c.querySelector('input'), mode = null, x0 = 0, y0 = 0, s0 = 0, moved = false;
     function set(v) { v = Math.max(0, Math.min(100, v)); c.style.setProperty('--pos', v + '%'); r.value = v; }
     function fromX(x) { var b = c.getBoundingClientRect(); set((x - b.left) / b.width * 100); }
-    c.addEventListener('pointerdown', function (e) { down = true; c.classList.add('dragging'); c.setPointerCapture(e.pointerId); fromX(e.clientX); });
-    c.addEventListener('pointermove', function (e) { if (down) { fromX(e.clientX); e.preventDefault(); } });
-    function up() { down = false; c.classList.remove('dragging'); }
+    function lineX() { var b = c.getBoundingClientRect(); return b.left + b.width * Number(r.value || 50) / 100; }
+    c.addEventListener('pointerdown', function (e) {
+      x0 = e.clientX; y0 = e.clientY; moved = false;
+      mode = Math.abs(e.clientX - lineX()) <= 36 ? 'compare' : 'swipe';
+      c.setPointerCapture(e.pointerId);
+      if (mode === 'compare') { c.classList.add('dragging'); fromX(e.clientX); }
+      else if (track) { s0 = track.scrollLeft; track.style.scrollBehavior = 'auto'; }
+    });
+    c.addEventListener('pointermove', function (e) {
+      if (!mode) return;
+      var dx = e.clientX - x0;
+      if (Math.abs(dx) > 6) moved = true;
+      if (mode === 'compare') { fromX(e.clientX); e.preventDefault(); }
+      else if (track && moved && Math.abs(dx) > Math.abs(e.clientY - y0)) { track.scrollLeft = s0 - dx; e.preventDefault(); }
+    });
+    function up(e) {
+      if (mode === 'swipe' && track) {
+        var dx = e.clientX - x0, i = Math.round(s0 / track.clientWidth);
+        if (!moved) { go(i); fromX(e.clientX); }           // tikken op de foto: schuifje daarheen
+        else go(dx < -50 ? i + 1 : dx > 50 ? i - 1 : i);   // slepen: volgende of vorige foto
+      }
+      mode = null; c.classList.remove('dragging');
+    }
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
     c.addEventListener('dragstart', function (e) { e.preventDefault(); });
     r.addEventListener('input', function () { set(Number(r.value)); });
   });
-
-  // voor en na: pijlen + teller
-  var track = document.getElementById('vb-pairs'), counter = document.getElementById('vb-counter');
-  if (track) {
-    var n = track.children.length;
-    function idx() { return Math.round(track.scrollLeft / track.children[0].offsetWidth); }
-    track.addEventListener('scroll', function () { counter.textContent = (idx() + 1) + ' / ' + n; }, { passive: true });
-    document.querySelectorAll('.vb-nav [data-dir]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var i = Math.max(0, Math.min(n - 1, idx() + Number(b.dataset.dir)));
-        track.scrollTo({ left: track.children[i].offsetLeft - track.children[0].offsetLeft, behavior: 'smooth' });
-      });
-    });
-  }
 
   // hoogte soepel laten meeschuiven bij open- en dichtklappen
   var EASE = 'height .38s cubic-bezier(.4,0,.2,1)';
