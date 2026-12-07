@@ -3,10 +3,11 @@
   // voor en na: schuifje via de knop, slepen op de foto gaat naar de volgende of vorige
   var track = document.getElementById('vb-pairs'), counter = document.getElementById('vb-counter');
   var n = track ? track.children.length : 0;
-  function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+  function step() { return track.children.length > 1 ? track.children[1].offsetLeft - track.children[0].offsetLeft : track.clientWidth; }
+  function idx() { return Math.round(track.scrollLeft / step()); }
   function go(i) {
     i = Math.max(0, Math.min(n - 1, i));
-    track.style.scrollBehavior = 'smooth'; track.scrollLeft = i * track.clientWidth;
+    track.style.scrollBehavior = 'smooth'; track.scrollLeft = i * step();
   }
   if (track) {
     track.addEventListener('scroll', function () { counter.textContent = (idx() + 1) + ' / ' + n; }, { passive: true });
@@ -16,12 +17,13 @@
   }
   document.querySelectorAll('.vb-compare').forEach(function (c) {
     var r = c.querySelector('input'), mode = null, x0 = 0, y0 = 0, s0 = 0, moved = false;
+    var inTrack = !!(track && track.contains(c)); // alleen in de reeks voor en na kun je naar de volgende slepen
     function set(v) { v = Math.max(0, Math.min(100, v)); c.style.setProperty('--pos', v + '%'); r.value = v; }
     function fromX(x) { var b = c.getBoundingClientRect(); set((x - b.left) / b.width * 100); }
     function lineX() { var b = c.getBoundingClientRect(); return b.left + b.width * Number(r.value || 50) / 100; }
     c.addEventListener('pointerdown', function (e) {
       x0 = e.clientX; y0 = e.clientY; moved = false;
-      mode = Math.abs(e.clientX - lineX()) <= 36 ? 'compare' : 'swipe';
+      mode = (!inTrack || Math.abs(e.clientX - lineX()) <= 36) ? 'compare' : 'swipe';
       c.setPointerCapture(e.pointerId);
       if (mode === 'compare') { c.classList.add('dragging'); fromX(e.clientX); }
       else if (track) { s0 = track.scrollLeft; track.style.scrollBehavior = 'auto'; }
@@ -35,7 +37,7 @@
     });
     function up(e) {
       if (mode === 'swipe' && track) {
-        var dx = e.clientX - x0, i = Math.round(s0 / track.clientWidth);
+        var dx = e.clientX - x0, i = Math.round(s0 / step());
         if (!moved) { go(i); fromX(e.clientX); }           // tikken op de foto: schuifje daarheen
         else go(dx < -50 ? i + 1 : dx > 50 ? i - 1 : i);   // slepen: volgende of vorige foto
       }

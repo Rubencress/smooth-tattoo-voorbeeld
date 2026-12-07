@@ -221,3 +221,7 @@ a{cursor:pointer}
 /* voor en na: grijphand op de foto, schuifpijl alleen op de lijn */
 .vb-compare{cursor:grab}.vb-compare.dragging{cursor:ew-resize}
 .vb-compare-line span{cursor:ew-resize}
+
+/* ruimte tussen de voor-en-nafoto's tijdens het slepen */
+.vb-pairs{gap:16px}
+.vb-compare:not(.vb-pairs .vb-compare){cursor:ew-resize}
