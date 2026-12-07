@@ -109,3 +109,30 @@
     tr.addEventListener('scroll', st, { passive: true }); st();
   }
 })();
+
+// Smooth Facts: getallen tellen op zodra het blok in beeld komt, vanaf 1 (nooit 0)
+(function () {
+  var els = [].slice.call(document.querySelectorAll('.js-count-up'));
+  if (!els.length || !('IntersectionObserver' in window)) return;
+  function fmt(n, dots) { return dots ? n.toLocaleString('nl-NL') : String(n); }
+  els.forEach(function (el) {
+    var raw = el.textContent.trim(), dots = raw.indexOf('.') > -1;
+    el.dataset.to = raw.replace(/\./g, ''); el.dataset.dots = dots ? '1' : '';
+    el.textContent = '1';
+  });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, to = Number(el.dataset.to), t0 = null, dur = 1600;
+      function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min(1, (t - t0) / dur), v = 1 + Math.round((to - 1) * (1 - Math.pow(1 - p, 3)));
+        el.textContent = fmt(v, el.dataset.dots);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.4 });
+  els.forEach(function (el) { io.observe(el); });
+})();
