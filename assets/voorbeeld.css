@@ -206,3 +206,9 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 
 /* voorbeeld: links zonder href, wel hover en handje */
 a{cursor:pointer}
+
+/* zorgverzekeraars in de footer */
+.vb-insurers{margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(6,61,55,.15)}
+.vb-ins-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 24px;align-items:center}
+.vb-ins-row img{width:100%;height:44px;object-fit:contain}
+@media (min-width:1024px){.vb-ins-row{grid-template-columns:repeat(6,1fr);max-width:900px}}
