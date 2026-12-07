@@ -203,3 +203,6 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .vb-grabbing{cursor:grabbing!important}
 .vb-ke .swiper-wrapper img,.vb-snap img{-webkit-user-drag:none}
 .vb-ke [class*="swiper-button"]{opacity:1}
+
+/* voorbeeld: links zonder href, wel hover en handje */
+a{cursor:pointer}
