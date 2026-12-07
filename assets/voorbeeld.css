@@ -128,8 +128,8 @@ header .lg\:hidden a[aria-label]{margin-right:0!important}
 .vb-faq-q i::after{transform:rotate(90deg)}
 .vb-faq-i.is-open .vb-faq-q i::after{transform:rotate(0)}
 .vb-faq-i.is-open .vb-faq-q{font-weight:500}
-.vb-faq-a{display:none;padding:0 0 16px;font-size:1rem}
-.vb-faq-i.is-open .vb-faq-a{display:block}
+.vb-faq-a{height:0;overflow:hidden;font-size:1rem}.vb-faq-a::after{content:"";display:block;height:16px}
+.vb-faq-i.is-open .vb-faq-a{height:auto}
 
 /* afsluiting */
 .vb-quote{display:flex;gap:16px;align-items:center}

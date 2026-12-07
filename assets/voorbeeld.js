@@ -27,19 +27,50 @@
     });
   }
 
+  // hoogte soepel laten meeschuiven bij open- en dichtklappen
+  var EASE = 'height .38s cubic-bezier(.4,0,.2,1)';
+  function slide(el, from, to, done) {
+    el.style.overflow = 'hidden'; el.style.height = from + 'px';
+    el.offsetHeight; // reflow
+    el.style.transition = EASE; el.style.height = to + 'px';
+    var end = function (e) {
+      if (e && e.target !== el) return;
+      el.removeEventListener('transitionend', end);
+      el.style.transition = ''; el.style.height = ''; el.style.overflow = '';
+      if (done) done();
+    };
+    el.addEventListener('transitionend', end);
+  }
+
   // tarieven openklappen
   var more = document.getElementById('vb-rates-more');
   if (more) more.addEventListener('click', function () {
-    var box = document.getElementById('vb-rates'), open = box.classList.toggle('open');
-    more.firstChild.textContent = open ? 'Minder tarieven ' : 'Alle tarieven (12) ';
+    var box = document.getElementById('vb-rates'), opening = !box.classList.contains('open');
+    var h0 = box.offsetHeight;
+    box.classList.toggle('open', opening); var h1 = box.offsetHeight;
+    if (!opening) box.classList.add('open'); // rijen zichtbaar houden tot het dicht is
+    more.firstChild.textContent = opening ? 'Minder tarieven ' : 'Alle tarieven (12) ';
+    more.classList.toggle('is-open', opening);
+    slide(box, h0, h1, function () { if (!opening) box.classList.remove('open'); });
   });
 
-  // faq: één tegelijk open
+  // faq: één tegelijk open, schuift open en dicht
+  function faqClose(it) {
+    var a = it.querySelector('.vb-faq-a');
+    slide(a, a.offsetHeight, 0);
+    it.classList.remove('is-open');
+  }
+  function faqOpen(it) {
+    var a = it.querySelector('.vb-faq-a');
+    it.classList.add('is-open');
+    slide(a, 0, a.scrollHeight);
+  }
   document.querySelectorAll('.vb-faq-q').forEach(function (b) {
+    b.setAttribute('aria-expanded', b.parentElement.classList.contains('is-open'));
     b.addEventListener('click', function () {
       var it = b.parentElement, was = it.classList.contains('is-open');
-      document.querySelectorAll('.vb-faq-i').forEach(function (o) { o.classList.remove('is-open'); });
-      if (!was) it.classList.add('is-open');
+      document.querySelectorAll('.vb-faq-i.is-open').forEach(function (o) { faqClose(o); o.querySelector('.vb-faq-q').setAttribute('aria-expanded', 'false'); });
+      if (!was) { faqOpen(it); b.setAttribute('aria-expanded', 'true'); }
     });
   });
 
